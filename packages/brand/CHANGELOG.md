@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/otto-nation/otto-nation.github.io/compare/brand-v2.1.0...brand-v2.2.0) (2026-12-03)
+
+
+### Features
+
+* **brand:** add crumbs next to back ([#57](https://github.com/otto-nation/otto-nation.github.io/issues/57)) ([082e0a1](https://github.com/otto-nation/otto-nation.github.io/commit/082e0a1743bca037a15cf14938d7200896062fc5))
+
 ## [2.1.0](https://github.com/otto-nation/otto-nation.github.io/compare/brand-v2.0.0...brand-v2.1.0) (2026-11-16)
 
 
