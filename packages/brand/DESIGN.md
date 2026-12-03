@@ -355,7 +355,7 @@ Pairs below match the `.tsx` exports. Borders, hover fills, selected indicators,
 and hit-area are prose — `borderColor` is not a component key. App entries use
 refs to the colour, type, and length tokens. React consumers: `Button` (`size="app"`
 for app controls; `sm`/`xs` for page CTAs; `variant="danger"` for destructive confirm), the deprecated `ActionButton` alias,
-`SegmentedControl`, `Tag`, `SectionLabel`, `ListRow`, `AppCard` (including its popover variant), `Input`,
+`SegmentedControl`, `Tag`, `SectionLabel`, `Crumbs`, `ListRow`, `AppCard` (including its popover variant), `Input`,
 `Textarea`, `Select`, `Field`, `Checkbox`, `IconButton`, `Dialog`, `Toast`, `Table`, `StatusGlyph`, and `StateMessage` implement these entries.
 
 ```yaml
@@ -573,6 +573,27 @@ components:
     rounded: "{rounded.sm}"
     height: "{spacing.meter-height}"
     typography: "{typography.code}"
+  crumbs-back:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.md}"
+    size: "{spacing.control-height}"
+    typography: "{typography.label}"
+  crumbs-back-hover:
+    backgroundColor: "{colors.hover}"
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.md}"
+    size: "{spacing.control-height}"
+    typography: "{typography.label}"
+  crumbs-ancestor:
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.label}"
+  crumbs-here:
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+  crumbs-sep:
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.meta}"
   action-bar:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
@@ -586,7 +607,8 @@ components:
 - **button hierarchy** — one `button-solid` per view, for the action the view exists for; a view of peer actions has none. Secondary actions are `button-outline`. Siblings in one group share a variant unless one is the group's primary or confirm. Order: primary or confirm, then secondary, then the back-out.
 - **confirm** — a destructive action confirms inline, in place of its trigger: the consequence in `{typography.meta}` `{colors.ink-muted}`, then `button-danger` "Confirm <verb>", then `button-outline` "Keep". A confirm that publishes rather than destroys uses `button-solid` and a `button-outline` "Cancel". An action that ends running work always confirms.
 - **menu-button** — `button-outline` that opens a popover: label, `•` in `{colors.ink}` when its filter is active, then `▾` in `{colors.ink-muted}`, `aria-hidden`. The value it sets is shown beside it as text, never in the label.
-- **back** — navigation to the parent view: `button-outline` "← <parent>", first in the header, followed at `{spacing.1}` by the view title.
+- **back** — navigation to the parent view: `button-outline` "← <parent>", first in the header, followed at `{spacing.1}` by the view title. Use when the header only needs the parent. Do not combine with crumbs.
+- **crumbs** — pane trail: a leading ‹ (`aria-label` Back, same hop as **back**, square `{spacing.control-height}`) then ancestor links in `{typography.label}` `{colors.ink-muted}` separated by › in `{typography.meta}`, then the current title in `{typography.title}` `{colors.ink}`. A segment with a destination is an ancestor; the last without one is here (`aria-current="page"`). ‹ activates the parent (the last ancestor). Hover on ‹ and ancestors is `{colors.hover}` fill, no border. Use when the header needs the path. Do not combine with **back**.
 - **action-bar** — pinned footer of an app pane whose primary would scroll away: `{colors.canvas}`, hairline top edge, `{spacing.4}` inline and `{spacing.3}` block padding. Primary first, then secondary, then one `{typography.meta}` text slot for the disabled reason, progress, or a selection count. An error from the last attempt sits above the row as field-error. Not the block band; that is the page footer.
 - **icon-button** — square at control height; outline edge; required `label`; hover, pressed and toggle-selected as above. The dark edge-on-hover reading is 2.77:1 against the hover fill; the edge still reads 3.44:1 against the canvas outside it, which locates the control.
 - **button-on-dark** — solid on the block band (`onDark`). SegmentedControl takes the same `onDark` there.
@@ -667,6 +689,7 @@ meter — no hover, no focus, not a control.
 - Don't silence `otto-brand-check` without a reason: `otto-brand-ignore: <rule> — <reason>`.
 - Don't hand-copy a length; use the token.
 - Don't hand-edit the front matter or `<!-- generated:* -->` regions; run `npm run design:generate -w packages/brand`.
+- Don't put **back** and **crumbs** in the same header; pick one.
 - Don't put more than one `button-solid` in a view.
 - Don't build a destructive confirm from `button-outline` or `button-solid`; use `button-danger`, with a `button-outline` "Keep" beside it.
 - Don't give sibling actions in one group different variants unless one is the group's primary.

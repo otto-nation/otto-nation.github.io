@@ -52,6 +52,42 @@ const STATUS_SPECIMENS = {
   none: { char: '\u00B7', label: 'None', token: '--ow-ink-muted' },
 };
 
+test('the /ui specimen renders Crumbs', () => {
+  const html = readFileSync(UI_HTML_PATH, 'utf8');
+  const block = section(html, 'crumbs');
+  assert.match(block, /aria-label="Breadcrumb"/);
+  const back = block.match(/<a\b[^>]*aria-label="Back"[^>]*>/);
+  assert.ok(back, 'back control missing');
+  assert.match(back[0], /href="\/ui\/?"/);
+  assert.ok(block.includes('‹'), 'back mark missing');
+  assert.ok(block.includes('Workbench'), 'root crumb missing');
+  assert.ok(block.includes('PRs'), 'ancestor crumb missing');
+  assert.ok(block.includes('#42'), 'current crumb missing');
+  assert.ok(block.includes('›'), 'separator missing');
+  assert.ok(block.includes('--ow-font-title'), 'here is not title role');
+  assert.ok(block.includes('--ow-ink-muted'), 'ancestors not muted');
+  assert.match(block, /aria-current="page"/);
+  assert.ok(
+    block.includes('w-[var(--ow-control-height)]'),
+    'back control is not square',
+  );
+
+  const hereOnly = section(html, 'crumbs-here-only');
+  assert.equal(
+    [...hereOnly.matchAll(/aria-current="page"/g)].length,
+    1,
+    'more than one current page',
+  );
+  const current = hereOnly.match(
+    /<span\b[^>]*aria-current="page"[^>]*>#42<\/span>/,
+  );
+  assert.ok(current, 'last non-hop is not the current page');
+  assert.doesNotMatch(
+    hereOnly,
+    /<span\b[^>]*aria-current="page"[^>]*>Draft<\/span>/,
+  );
+});
+
 test('the /ui specimen renders SectionLabel and ActionButton', () => {
   const html = readFileSync(UI_HTML_PATH, 'utf8');
   const label = section(html, 'section-label');

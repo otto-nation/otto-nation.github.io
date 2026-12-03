@@ -459,6 +459,7 @@ breaking release.
 | `StatusGlyph` | `{ status: 'pass' \| 'fail' \| 'running' \| 'warn' \| 'none', label, showLabel?: boolean, className? }` |
 | `Tag` | `{ children, className? }` |
 | `SectionLabel` | `{ children, count?: number, className? }` |
+| `Crumbs` | `{ items: CrumbItem[], className? }` — `CrumbItem` is `{ label, href?, onClick? }` |
 | `ActionButton` | Deprecated alias for `<Button size="app">`. Kept until the next major |
 | `SegmentedControl` | `{ options: { value, label }[], value, onChange?, label: string, dense?, className? }` |
 | `ListRow` | `{ children, selected?, dense?, onClick?, className?, ...native button attributes }` |
