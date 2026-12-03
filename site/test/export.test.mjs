@@ -52,6 +52,21 @@ const STATUS_SPECIMENS = {
   none: { char: '\u00B7', label: 'None', token: '--ow-ink-muted' },
 };
 
+test('the /ui specimen renders Crumbs', () => {
+  const html = readFileSync(UI_HTML_PATH, 'utf8');
+  const block = section(html, 'crumbs');
+  assert.match(block, /aria-label="Breadcrumb"/);
+  assert.match(block, /aria-label="Back"/);
+  assert.ok(block.includes('‹'), 'back carrot missing');
+  assert.ok(block.includes('Workbench'), 'root crumb missing');
+  assert.ok(block.includes('PRs'), 'ancestor crumb missing');
+  assert.ok(block.includes('#42'), 'current crumb missing');
+  assert.ok(block.includes('›'), 'separator missing');
+  assert.ok(block.includes('--ow-font-title'), 'here is not title role');
+  assert.ok(block.includes('--ow-ink-muted'), 'ancestors not muted');
+  assert.match(block, /aria-current="page"/);
+});
+
 test('the /ui specimen renders SectionLabel and ActionButton', () => {
   const html = readFileSync(UI_HTML_PATH, 'utf8');
   const label = section(html, 'section-label');

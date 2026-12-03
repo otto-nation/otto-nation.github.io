@@ -6,6 +6,7 @@ export { CardGrid, type CardItem } from './primitives/card-grid';
 export { StatusGlyph, type StatusGlyphStatus } from './primitives/status-glyph';
 export { Tag } from './primitives/tag';
 export { SectionLabel } from './primitives/section-label';
+export { Crumbs, type CrumbItem } from './primitives/crumbs';
 export { ActionButton, type ActionButtonVariant } from './primitives/action-button';
 export { SegmentedControl, type SegmentedOption } from './primitives/segmented-control';
 export { ListRow } from './primitives/list-row';

@@ -3,6 +3,7 @@ import {
   AppCard,
   Button,
   Checkbox,
+  Crumbs,
   Dialog,
   Field,
   IconButton,
@@ -97,6 +98,15 @@ export default function UiPage() {
       </section>
       <section data-specimen="section-label-count">
         <SectionLabel count={3}>Open</SectionLabel>
+      </section>
+      <section data-specimen="crumbs">
+        <Crumbs
+          items={[
+            { label: 'Workbench', href: '/' },
+            { label: 'PRs', href: '/ui' },
+            { label: '#42' },
+          ]}
+        />
       </section>
       {ACTION_VARIANTS.map((variant) =>
         ACTION_STATES.map(({ state, dense, disabled }) => (
