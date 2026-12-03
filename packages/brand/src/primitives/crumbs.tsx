@@ -9,8 +9,12 @@ export type CrumbItem = {
   onClick?: () => void;
 };
 
+function isHop(item: CrumbItem): boolean {
+  return Boolean(item.href || item.onClick);
+}
+
 const LINK =
-  'inline-flex shrink-0 items-center h-[var(--ow-control-height)] px-[var(--ow-space-1)] rounded-[var(--ow-radius-md)] [font:var(--ow-font-label)] text-[var(--ow-ink-muted)] hover:bg-[var(--ow-hover)]';
+  'inline-flex shrink-0 items-center justify-center h-[var(--ow-control-height)] rounded-[var(--ow-radius-md)] [font:var(--ow-font-label)] text-[var(--ow-ink-muted)] hover:bg-[var(--ow-hover)]';
 
 // DESIGN.md `crumbs` / `crumbs-back` / `crumbs-ancestor` / `crumbs-here` /
 // `crumbs-sep` — leading ‹ (same hop as back) then muted ancestors › current
@@ -23,7 +27,8 @@ export function Crumbs({
   items: CrumbItem[];
   className?: string;
 }) {
-  const parent = [...items].reverse().find((item) => item.href || item.onClick);
+  const parent = [...items].reverse().find(isHop);
+  const here = items.reduce((last, item, i) => (isHop(item) ? last : i), -1);
   return (
     <nav
       aria-label="Breadcrumb"
@@ -33,19 +38,36 @@ export function Crumbs({
       )}
     >
       {parent ? (
-        <CrumbLink href={parent.href} onClick={parent.onClick} aria-label="Back">
+        <CrumbLink
+          href={parent.href}
+          onClick={parent.onClick}
+          className="w-[var(--ow-control-height)]"
+          aria-label="Back"
+        >
           ‹
         </CrumbLink>
       ) : null}
       {items.map((item, i) => (
-        <CrumbSegment key={`${item.label}-${i}`} item={item} first={i === 0} />
+        <CrumbSegment
+          key={`${item.label}-${i}`}
+          item={item}
+          first={i === 0}
+          current={i === here}
+        />
       ))}
     </nav>
   );
 }
 
-function CrumbSegment({ item, first }: { item: CrumbItem; first: boolean }) {
-  const hop = Boolean(item.href || item.onClick);
+function CrumbSegment({
+  item,
+  first,
+  current,
+}: {
+  item: CrumbItem;
+  first: boolean;
+  current: boolean;
+}) {
   return (
     <>
       {first ? null : (
@@ -56,14 +78,22 @@ function CrumbSegment({ item, first }: { item: CrumbItem; first: boolean }) {
           ›
         </span>
       )}
-      {hop ? (
-        <CrumbLink href={item.href} onClick={item.onClick}>
+      {isHop(item) ? (
+        <CrumbLink
+          href={item.href}
+          onClick={item.onClick}
+          className="px-[var(--ow-space-1)]"
+        >
           {item.label}
         </CrumbLink>
       ) : (
         <span
-          aria-current="page"
-          className="min-w-0 truncate [font:var(--ow-font-title)] text-[var(--ow-ink)]"
+          aria-current={current ? 'page' : undefined}
+          className={
+            current
+              ? 'min-w-0 truncate [font:var(--ow-font-title)] text-[var(--ow-ink)]'
+              : 'shrink-0 [font:var(--ow-font-label)] text-[var(--ow-ink-muted)]'
+          }
         >
           {item.label}
         </span>

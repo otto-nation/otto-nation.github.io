@@ -108,6 +108,15 @@ export default function UiPage() {
           ]}
         />
       </section>
+      <section data-specimen="crumbs-here-only">
+        <Crumbs
+          items={[
+            { label: 'Workbench', href: '/' },
+            { label: 'Draft' },
+            { label: '#42' },
+          ]}
+        />
+      </section>
       {ACTION_VARIANTS.map((variant) =>
         ACTION_STATES.map(({ state, dense, disabled }) => (
           <section
